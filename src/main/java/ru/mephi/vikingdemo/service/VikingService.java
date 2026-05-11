@@ -36,4 +36,13 @@ public class VikingService {
     public void deleteById(int id) {
         vikingStorage.deleteById(id);
     }
+
+    public void generateAndSaveMassive(int count) {
+        vikingFactory.createRandomVikings(count)
+                .forEach(vikingStorage::save);
+    }
+
+    public Integer[] getAllIds() {
+        return vikingStorage.findAllIds().toArray(new Integer[0]);
+    }
 }
